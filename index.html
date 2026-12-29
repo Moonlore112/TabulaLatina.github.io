@@ -8656,8 +8656,10 @@ window.closeMorphInfoModal = function() {
         w = w.replace(/ti([aeiou])/g, "ti-$1");
         // User-verified Google italiano [it-IT] fix for sum / sum- words (no English "sum" -> ซัม!)
         if (/^sum$/.test(w)) w = "suum";
-        else if (/^sump([bcdfghjklmnpqrstvwxyz])/.test(w)) w = w.replace(/^sump/, "suump ");
+        else if (/^sump([bcdfghjklmnpqrstvwxyz])/.test(w)) w = w.replace(/^sump/, "sum ");
         else if (/^summ/.test(w)) w = w.replace(/^sum/, "suum ");
+        // Fix -cum$ endings (e.g. Magontiacum, Mogontiacum, publicum) -> -cuum (กุม) so Google italiano never spells C-U-M!
+        w = w.replace(/cum$/, "cuum");
       } else {
         w = w.replace(/j/g, "y");
         w = w.replace(/^i(?=[aeiou])/g, "y");
@@ -8727,8 +8729,10 @@ window.closeMorphInfoModal = function() {
         w = w.replace(/(?<![stx])ti(?=[aeiou])/g, "tzi");
         w = w.replace(/ph/g, "f");
         if (/^sum$/.test(w)) w = "suum";
-        else if (/^sump([bcdfghjklmnpqrstvwxyz])/.test(w)) w = w.replace(/^sump/, "suump ");
+        else if (/^sump([bcdfghjklmnpqrstvwxyz])/.test(w)) w = w.replace(/^sump/, "sum ");
         else if (/^summ/.test(w)) w = w.replace(/^sum/, "suum ");
+        // Fix -cum$ endings (e.g. Magontiacum, Mogontiacum, publicum) -> -cuum (กุม) so Google italiano never spells C-U-M!
+        w = w.replace(/cum$/, "cuum");
         return w;
       }
 
