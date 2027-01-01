@@ -13627,11 +13627,11 @@ ${window.renderLatinPronunciation(entry)}
 </div>
 ${ctxMiniHtml}
 </div>
-`;})()}${tlLengthHelp(entry,tlLastText)}${morphNoteHtml}${tlUsage(entry)}${tlFreqPanel(entry)}${getStemInfoBoxHtml(entry)}${mainLemmaIntertextHtml}${(()=>{
+`;})()}${tlLengthHelp(entry,tlLastText)}${morphNoteHtml}${tlUsage(entry)}${getStemInfoBoxHtml(entry)}${mainLemmaIntertextHtml}${(()=>{
 const _sl=stripMacrons(entry.lemma||"").toLowerCase();const _qNorm = stripMacrons(displayInputVal||"").toLowerCase();if (_qNorm==="soli"||_sl==="soli"||(_qNorm.startsWith("sol")&&(_sl==="solus"||_sl==="sol"||_sl==="soli"))) {
 return `<div class="rounded-xl bg-amber-950/35 border border-amber-500/45 p-3 text-xs text-amber-100 leading-relaxed"><strong class="text-goldleaf-300">Homograph note (sōlī / Solī):</strong> <span class="font-serif italic">sōlī</span> is an inflected form of <strong>sōlus, sōla, sōlum</strong> (alone, only: dat. sg. m./f./n. &amp;nom./voc. pl. m.;cf. gen. sg. <em>sōlīus</em>). It can also be dat. sg. of <strong>sōl, sōlis</strong> (m., “to the sun”), or the proper-noun toponym <strong>Solī, Solōrum</strong> (m. pl., ancient cities in Cilicia and Cyprus).</div>`;}
 return "";})()}${tabsNavHtml}
-<div class="pt-1">${activeBodyHtml}</div></div>
+<div class="pt-1">${activeBodyHtml}</div>${tlFreqPanel(entry)}</div>
 `;}
 function normalizeTableHitToken(str){
 return stripMacrons(String(str||""))
